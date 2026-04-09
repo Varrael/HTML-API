@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaFlow Client Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <aside class="hero-panel">
+        <p class="hero-panel-label">Состояние системы</p>
+        <div class="hero-metrics">
+          <div>
+            <strong>99.9%</strong>
+            <span>Стабильность интерфейса</span>
+          </div>
+          <div>
+            <strong>3 модуля</strong>
+            <span>История, Canvas, Worker</span>
+          </div>
+          <div>
+            <strong>Real-time</strong>
+            <span>Мгновенная реакция UI</span>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <main class="grid">
+      <section class="card accent-card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Клиентская навигация</p>
+            <h2>Переходы между разделами</h2>
+          </div>
+          <span class="pill" id="historyStatus">Готово</span>
+        </div>
+
+        <div class="nav-buttons" id="pageButtons">
+          <button class="page-button active" data-page="home">Обзор</button>
+          <button class="page-button" data-page="gallery">Медиа</button>
+          <button class="page-button" data-page="analytics">Отчёты</button>
+        </div>
+
+        <div class="toolbar">
+          <button id="backButton" type="button">Назад</button>
+          <button id="forwardButton" type="button">Вперед</button>
+          <button id="resetHistoryButton" type="button" class="ghost">Сбросить историю</button>
+        </div>
+
+        <article class="page-preview" id="pageContent" aria-live="polite"></article>
+        <p class="message" id="historyMessage">Выберите раздел кабинета или используйте кнопки навигации.</p>
+      </section>
+
+      <section class="card dark-card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Canvas Scene</p>
+            <h2>Живая графика интерфейса</h2>
+          </div>
+          <span class="pill" id="canvasStatus">Анимация активна</span>
+        </div>
+
+        <canvas id="scene" width="720" height="360" aria-label="Интерактивная анимированная сцена"></canvas>
+
+        <div class="toolbar wrap">
+          <label class="control">
+            <span class="control-label">
+              <span>Плотность объектов</span>
+              <strong id="particleCountValue">24</strong>
+            </span>
+            <input id="particleCount" type="range" min="8" max="60" value="24">
+          </label>
+          <label class="control">
+            <span class="control-label">
+              <span>Темп движения</span>
+              <strong id="speedControlValue">x1.0</strong>
+            </span>
+            <input id="speedControl" type="range" min="1" max="10" value="5">
+          </label>
+          <button id="toggleAnimationButton" type="button">Пауза</button>
+          <button id="burstButton" type="button" class="ghost">Ускорить частицы</button>
+          <button id="toggleDrawButton" type="button" class="ghost">Режим рисования: выкл</button>
+          <button id="clearDrawingButton" type="button" class="ghost">Очистить рисунок</button>
+        </div>
+
+        <p class="message" id="canvasMessage">
+          Наведите курсор на сцену: графические элементы будут мягко реагировать на действия пользователя.
+        </p>
+      </section>
+
+      <section class="card worker-card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Background Processing</p>
+            <h2>Фоновые расчёты для клиентских отчётов</h2>
+          </div>
+          <span class="pill" id="workerStatus">Ожидание</span>
+        </div>
+
+        <div class="worker-layout">
+          <label class="field">
+            <span>Количество итераций</span>
+            <input id="iterationsInput" type="number" min="10000" max="50000000" step="10000" value="8000000">
+          </label>
+          <div class="toolbar">
+            <button id="startWorkerButton" type="button">Запустить расчёт</button>
+            <button id="cancelWorkerButton" type="button" class="ghost">Остановить</button>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <p id="workerMessage" class="message">
+            Запустите задачу, чтобы в фоне рассчитать показатель без блокировки интерфейса клиента.
+          </p>
+          <dl class="stats">
+            <div>
+              <dt>Этап</dt>
+              <dd id="workerPhase">Не запущено</dd>
+            </div>
+            <div>
+              <dt>Прогресс</dt>
+              <dd id="workerProgress">0%</dd>
+            </div>
+            <div>
+              <dt>Результат</dt>
+              <dd id="workerResult">Нет данных</dd>
+            </div>
+            <div>
+              <dt>Время</dt>
+              <dd id="workerDuration">-</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
